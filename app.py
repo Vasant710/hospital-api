@@ -19,7 +19,9 @@ def patients():
         {"id": 1, "name": "John Doe"},
         {"id": 2, "name": "Jane Roe"}
     ])
-
+@app.route("/", methods=["GET"])
+def home():
+    return {"message": "Welcome to Hospital API. Try /health, /doctors, /patients"}, 200
 if __name__ == "__main__":
     # Render sets its own PORT env variable, but locally you can still use 5000
     import os
